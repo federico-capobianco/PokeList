@@ -1,0 +1,70 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 2em;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-box {
+  margin: 1em 0;
+}
+
+#pokemon-input {
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 0.5em;
+}
+
+#search-button {
+  padding: 0.5em 1em;
+  border: none;
+  background-color: #337ab7;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#search-button:hover {
+  background-color: #286090;
+}
+
+#search-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pokemon-card {
+  margin-top: 1em;
+  padding: 1em;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.pokemon-card img {
+  max-width: 150px;
+  margin-bottom: 1em;
+}
+
+.error {
+  color: #d9534f;
+  font-weight: bold;
+}
