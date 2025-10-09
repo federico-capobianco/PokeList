@@ -69,10 +69,24 @@ body {
   font-weight: bold;
 }
 
+.remove-button {
+    padding: 0.5em 1em;
+    border: none;
+    background-color: #ff1313;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1em;
+}
+
+.remove-button:hover {
+    background-color: #b80000;
+}
+
 .favorite-button {
     padding: 0.5em 1em;
     border: none;
-    background-color: #ffd700; /* Color amarillo */
+    background-color: #ffd700;
     color: black;
     border-radius: 5px;
     cursor: pointer;
@@ -96,4 +110,21 @@ body {
     justify-content: center;
     gap: 1em;
     margin-top: 1em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.favorite-item {
+    flex-basis: calc(33.33% - 1em);
+    box-sizing: border-box;
+    margin-top: 1em;
+    padding: 1em;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
 }
