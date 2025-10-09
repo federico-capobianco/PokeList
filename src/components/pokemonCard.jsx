@@ -19,6 +19,7 @@ const PokemonCard = ({ pokemonData, error }) => {
       <img src={imageUrl} alt={name} />
       <h2>{name.toUpperCase()}</h2>
       <p>Número de Pokédex: #{id}</p>
+      <button className="favorite-button">Añadir a favoritos</button>
     </React.Fragment>
   );
 };

@@ -68,3 +68,32 @@ body {
   color: #d9534f;
   font-weight: bold;
 }
+
+.favorite-button {
+    padding: 0.5em 1em;
+    border: none;
+    background-color: #ffd700; /* Color amarillo */
+    color: black;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1em;
+}
+
+.favorite-button:hover {
+    background-color: #e6c200;
+}
+
+.favorites-section {
+    margin-top: 2em;
+    padding-top: 2em;
+    border-top: 1px solid #ccc;
+    text-align: center;
+}
+
+.favorites-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1em;
+}
