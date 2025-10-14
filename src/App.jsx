@@ -4,6 +4,7 @@ import { buscarPokemon, getFavorites, addFavorite, removeFavorite } from './serv
 import PokemonCard from './components/pokemonCard';
 import FavoritesList from './components/favoritesList';
 
+
 function App() {
   const [pokemonName, setPokemonName] = useState('');
   const [pokemonData, setPokemonData] = useState(null);
