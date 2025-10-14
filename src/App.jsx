@@ -1,15 +1,27 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
-import { buscarPokemon } from './services/pokemonService';
+import { buscarPokemon, getFavorites, addFavorite, removeFavorite } from './services/pokemonService';
 import PokemonCard from './components/pokemonCard';
 import FavoritesList from './components/favoritesList';
 
 function App() {
   const [pokemonName, setPokemonName] = useState('');
   const [pokemonData, setPokemonData] = useState(null);
-  const [loading, setLoading] = useState(false); // 'loading' booleano que indica si la aplicación está buscando datos. Inicialmente es 'false'.
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [favoritos, setFavoritos] = useState([]);
+
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      try {
+        const data = await getFavorites();
+        setFavoritos(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchFavorites();
+  }, []);
 
   const handleSearch = async () => {
     if (!pokemonName.trim()) {
@@ -17,7 +29,6 @@ function App() {
       return;
     }
 
-    // Inicia el estado de carga y limpia cualquier error o dato anterior.
     setLoading(true);
     setError(null);
     setPokemonData(null);
@@ -32,20 +43,26 @@ function App() {
     }
   };
 
-  const handleAddToFavorites = (pokemon) => {
-    const isAlreadyFavorite = favoritos.some(fav => fav.id === pokemon.id);
-    if (!isAlreadyFavorite) {
-      setFavoritos([...favoritos, pokemon]);
+  const handleAddToFavorites = async (pokemon) => {
+    try {
+      await addFavorite(pokemon);
+      const updatedFavorites = await getFavorites();
+      setFavoritos(updatedFavorites);
       alert(`${pokemon.name} ha sido añadido a favoritos!`);
-    } else {
-      alert(`${pokemon.name} ya está en tus favoritos.`);
+    } catch (err) {
+      alert(err.message);
     }
   };
 
-  const handleRemoveFromFavorites = (pokemonId) => {
-    const newFavorites = favoritos.filter(fav => fav.id !== pokemonId);
-    setFavoritos(newFavorites);
-    alert('Pokémon eliminado de la lista de favoritos.');
+  const handleRemoveFromFavorites = async (pokemonId) => {
+    try {
+      await removeFavorite(pokemonId);
+      const updatedFavorites = await getFavorites();
+      setFavoritos(updatedFavorites);
+      alert('Pokémon eliminado de la lista de favoritos.');
+    } catch (err) {
+      alert(err.message);
+    }
   };
 
   return (
