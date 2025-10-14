@@ -25,6 +25,7 @@ app.post('/api/favorites', (req, res) => {
   res.status(201).json(newPokemon); 
 });
 
+
 app.delete('/api/favorites/:id', (req, res) => {
   const pokemonId = parseInt(req.params.id);
   favoritos = favoritos.filter(fav => fav.id !== pokemonId);

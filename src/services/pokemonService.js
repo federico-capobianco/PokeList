@@ -11,6 +11,7 @@ export const buscarPokemon = async (nombre) => {
   return info;
 };
 
+
 export const getFavorites = async () => {
   const response = await fetch(API_URL);
   if (!response.ok) {

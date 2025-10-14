@@ -64,7 +64,6 @@ function App() {
       alert(err.message);
     }
   };
-
   return (
     <div className="container">
       <h1>🔎 Buscador de Pokémon 🔎</h1>

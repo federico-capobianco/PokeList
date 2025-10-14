@@ -24,5 +24,4 @@ const PokemonCard = ({ pokemonData, error, children }) => {
     </div>
   );
 };
-
 export default PokemonCard;
