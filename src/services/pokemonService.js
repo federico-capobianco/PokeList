@@ -8,7 +8,12 @@ export const buscarPokemon = async (nombre) => {
     throw new Error('Pokémon no encontrado.');
   }
   const info = await respuesta.json();
-  return info;
+  const response = {
+    id: info.id,
+    name: info.name,
+    image: info.sprites.front_default,
+  }
+  return response;
 };
 
 
@@ -29,7 +34,7 @@ export const addFavorite = async (pokemon) => {
     body: JSON.stringify({
       id: pokemon.id,
       name: pokemon.name,
-      image: pokemon.sprites.front_default,
+      image: pokemon.image,
     }),
   });
 

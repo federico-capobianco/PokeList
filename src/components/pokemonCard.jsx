@@ -10,12 +10,11 @@ const PokemonCard = ({ pokemonData, error, children }) => {
     return <p>Ingresa un nombre y presiona "Buscar"</p>;
   }
 
-  const { name, id, sprites } = pokemonData;
-  const imageUrl = sprites.front_default;
+  const { name, id, image } = pokemonData;
 
   return (
     <div>
-      <img src={imageUrl} alt={name} />
+      <img src={image} alt={name} />
       <h2>{name.toUpperCase()}</h2>
       <p>Número de Pokédex: #{id}</p>
       <div>
