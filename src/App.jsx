@@ -25,6 +25,8 @@ function App() {
   }, []);
 
   const handleSearch = async () => {
+    setPokemonData(null);
+    
     if (!pokemonName.trim()) {
       setError('Por favor, ingresa el nombre de un Pokémon.');
       return;
@@ -32,7 +34,7 @@ function App() {
 
     setLoading(true);
     setError(null);
-    setPokemonData(null);
+    
 
     try {
       const data = await buscarPokemon(pokemonName);
