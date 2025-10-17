@@ -61,4 +61,5 @@ module.exports = {
     getFavorites,
     addFavorite,
     removeFavorite,
+    db
 };
